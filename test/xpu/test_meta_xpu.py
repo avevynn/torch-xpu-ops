@@ -177,6 +177,9 @@ meta_dispatch_device_expected_failures["xpu"] = meta_dispatch_device_expected_fa
     "cuda"
 ]
 
+for op in (aten.log_sigmoid_forward.default, aten.log_sigmoid_forward.output):
+    meta_dispatch_device_expected_failures["xpu"].pop(op, None)
+
 meta_function_device_skips["xpu"].update(
     {
         torch.fft.fft: {f16},
